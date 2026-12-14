@@ -1,0 +1,227 @@
+[
+  {
+    "id": "sugar-maple",
+    "commonName": "Sugar Maple",
+    "scientificName": "Acer saccharum",
+    "category": "tree",
+    "image": "media/plants/sugar-maple.webp",
+    "clues": [
+      "5-lobed palmate leaf with smooth U-shaped notches",
+      "Opposite paired branches and paired winged seeds (samaras)",
+      "Brilliant yellow, orange, and red autumn foliage"
+    ],
+    "funFact": "Its spring sap is boiled down to make pure maple syrup (about 40 gallons of sap make 1 gallon of syrup!).",
+    "imageCredit": "Superior National Forest",
+    "imageLicense": "CC BY 2.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3AAcer_saccharum_1-jgreenlee_(5098070608).jpg"
+  },
+  {
+    "id": "white-oak",
+    "commonName": "White Oak",
+    "scientificName": "Quercus alba",
+    "category": "tree",
+    "image": "media/plants/white-oak.webp",
+    "clues": [
+      "Deeply lobed leaves with smooth, rounded finger-like tips",
+      "Produces oval acorns with bumpy, bowl-shaped caps",
+      "Pale gray bark broken into scaly plates and ridges"
+    ],
+    "funFact": "White oaks can live over 400 years and support hundreds of caterpillar and wildlife species.",
+    "imageCredit": "Marty Aligata at English Wikipedia",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3AKeeler_Oak_Tree_-_distance_photo%2C_May_2013.jpg"
+  },
+  {
+    "id": "paper-birch",
+    "commonName": "Paper Birch",
+    "scientificName": "Betula papyrifera",
+    "category": "tree",
+    "image": "media/plants/paper-birch.webp",
+    "clues": [
+      "Chalky white bark that peels horizontally in thin papery strips",
+      "Dark horizontal breathing slits (lenticels) on bark",
+      "Oval, doubly toothed leaves with pointed tips"
+    ],
+    "funFact": "Native peoples crafted lightweight, waterproof canoes from large sheets of paper birch bark.",
+    "imageCredit": "InAweofGod'sCreation",
+    "imageLicense": "CC BY 2.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3A13._The_Fall_of_Acadia_(4039110079).jpg"
+  },
+  {
+    "id": "eastern-white-pine",
+    "commonName": "Eastern White Pine",
+    "scientificName": "Pinus strobus",
+    "category": "tree",
+    "image": "media/plants/eastern-white-pine.webp",
+    "clues": [
+      "Soft blue-green needles bundled in clusters of 5 (W-H-I-T-E = 5 letters!)",
+      "Long, slender curved cones up to 6–8 inches long",
+      "Tall, straight trunk with horizontal tiers of branches"
+    ],
+    "funFact": "You can always identify a white pine by counting 5 soft needles in each bundle—one for each letter in W-H-I-T-E.",
+    "imageCredit": "US FWS",
+    "imageLicense": "Public domain",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3APinus_strobus_trees.jpg"
+  },
+  {
+    "id": "quaking-aspen",
+    "commonName": "Quaking Aspen",
+    "scientificName": "Populus tremuloides",
+    "category": "tree",
+    "image": "media/plants/quaking-aspen.webp",
+    "clues": [
+      "Smooth greenish-white bark marked with dark horizontal scars",
+      "Nearly round leaves with tiny teeth and flattened stems",
+      "Leaves shimmer and flutter in even the lightest breeze"
+    ],
+    "funFact": "Aspen groves often share one giant underground root system, making them among the largest living organisms on Earth.",
+    "imageCredit": "Famartin",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3A2013-10-06_15_04_21_Aspens_during_autumn_along_the_Changing_Canyon_Nature_Trail_in_Lamoille_Canyon%2C_Nevada.jpg"
+  },
+  {
+    "id": "weeping-willow",
+    "commonName": "Weeping Willow",
+    "scientificName": "Salix babylonica",
+    "category": "tree",
+    "image": "media/plants/weeping-willow.webp",
+    "clues": [
+      "Graceful, curtain-like branches drooping nearly to the ground",
+      "Long, narrow lance-shaped leaves",
+      "Thrives beside ponds, creeks, and moist banks"
+    ],
+    "funFact": "Willow bark contains salicin, a natural compound that inspired modern aspirin.",
+    "imageCredit": "Fab5669",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3ACh%C3%A2teau_de_Chenonceau_-_jardin_Russell-Page_(01).jpg"
+  },
+  {
+    "id": "coast-redwood",
+    "commonName": "Coast Redwood",
+    "scientificName": "Sequoia sempervirens",
+    "category": "tree",
+    "image": "media/plants/coast-redwood.webp",
+    "clues": [
+      "Towering straight trunks with thick, fibrous reddish-brown bark",
+      "Flat, sharp-pointed evergreen needles arranged like feather sprays",
+      "Tiny egg-shaped cones only about 1 inch long"
+    ],
+    "funFact": "Coast redwoods are the tallest trees on Earth, soaring over 350 feet into coastal fog.",
+    "imageCredit": "Allie_Caulfield from Germany",
+    "imageLicense": "CC BY 2.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3ASequoia_sempervirens_Big_Basin_Redwoods_State_Park_4.jpg"
+  },
+  {
+    "id": "dandelion",
+    "commonName": "Dandelion",
+    "scientificName": "Taraxacum officinale",
+    "category": "plant",
+    "image": "media/plants/dandelion.webp",
+    "clues": [
+      "Bright sunny-yellow flower head made of dozens of tiny petals",
+      "Jagged \"lion's tooth\" leaves growing in a low rosette",
+      "Hollow stem holding milky sap and fluffy white seed puffball"
+    ],
+    "funFact": "The name comes from French \"dent-de-lion\" (\"lion's tooth\") because of its jagged leaf edges.",
+    "imageCredit": "Steffen Bauer SaatPilot",
+    "imageLicense": "CC BY 4.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3ATaraxacum_officinale_(dandelion)%2C_dandelion_with_yellow_flowers_and_a_ripe_seed_head_in_grass_(SaatPilot).jpg"
+  },
+  {
+    "id": "white-clover",
+    "commonName": "White Clover",
+    "scientificName": "Trifolium repens",
+    "category": "plant",
+    "image": "media/plants/white-clover.webp",
+    "clues": [
+      "Three rounded leaflets, each often marked with a pale chevron V",
+      "Globular white-to-pinkish flower pom-poms",
+      "Low creeping stems common in lawns and meadows"
+    ],
+    "funFact": "Clover roots partner with helpful bacteria to pull nitrogen from the air and naturally enrich the soil.",
+    "imageCredit": "Vinayaraj",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3ATrifolium_repens_-_white_clover_on_way_from_Govindghat_to_Gangria_at_Valley_of_Flowers_National_Park_-_during_LGFC_-_VOF_2019_(1).jpg"
+  },
+  {
+    "id": "common-milkweed",
+    "commonName": "Common Milkweed",
+    "scientificName": "Asclepias syriaca",
+    "category": "plant",
+    "image": "media/plants/common-milkweed.webp",
+    "clues": [
+      "Broad, thick opposite leaves with prominent pale central veins",
+      "Round clusters of fragrant dusty-pink star-shaped flowers",
+      "Bumpy green seedpods filled with silky parachute fluff"
+    ],
+    "funFact": "Milkweed is the sole host plant where Monarch butterflies lay their eggs and caterpillars feed.",
+    "imageCredit": "Jason Hollinger",
+    "imageLicense": "CC BY 2.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3AAsclepias_syriaca_(1035856056).jpg"
+  },
+  {
+    "id": "sunflower",
+    "commonName": "Sunflower",
+    "scientificName": "Helianthus annuus",
+    "category": "plant",
+    "image": "media/plants/sunflower.webp",
+    "clues": [
+      "Large golden-rayed flower disk packed with spiraling seeds",
+      "Rough, hairy heart-shaped leaves along a sturdy tall stem",
+      "Young flower buds track the sun across the sky"
+    ],
+    "funFact": "A single giant sunflower head is actually a composite of up to 1,000–2,000 tiny individual flowers.",
+    "imageCredit": "Fir0002",
+    "imageLicense": "GFDL 1.2",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3ASunflower_sky_backdrop.jpg"
+  },
+  {
+    "id": "sword-fern",
+    "commonName": "Sword Fern",
+    "scientificName": "Polystichum munitum",
+    "category": "plant",
+    "image": "media/plants/sword-fern.webp",
+    "clues": [
+      "Arching dark-green fronds emerging from coiled fiddleheads",
+      "Each leaflet has a tiny upward \"sword hilt\" thumb at its base",
+      "Reproduces via tiny brown spore dots (sori) under the fronds"
+    ],
+    "funFact": "Ferns have no flowers or seeds—they have been growing on Earth since long before the dinosaurs.",
+    "imageCredit": "Jami Dwyer",
+    "imageLicense": "CC BY-SA 2.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3APolystichum_munitum_(Jami_Dwyer)_001.jpg"
+  },
+  {
+    "id": "cattail",
+    "commonName": "Broadleaf Cattail",
+    "scientificName": "Typha latifolia",
+    "category": "plant",
+    "image": "media/plants/cattail.webp",
+    "clues": [
+      "Tall, flat sword-like leaves rising straight from shallow water",
+      "Unmistakable velvety dark-brown cylindrical seed spike",
+      "Grows in dense stands around ponds and wetlands"
+    ],
+    "funFact": "A single cattail spike can burst open in late fall to release more than 200,000 fluffy wind-blown seeds.",
+    "imageCredit": "Peter O'Connor aka anemoneprojectors from Stevenage, United Kingdom",
+    "imageLicense": "CC BY-SA 2.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3ABulrush_(Typha_latifolia)_(8139113636).jpg"
+  },
+  {
+    "id": "poison-ivy",
+    "commonName": "Poison Ivy",
+    "scientificName": "Toxicodendron radicans",
+    "category": "plant",
+    "image": "media/plants/poison-ivy.webp",
+    "clues": [
+      "Compound leaf with 3 leaflets; the middle leaflet sits on a longer stem",
+      "Leaf edges may be smooth, notched, or lobed (\"mitten-shaped\")",
+      "Grows as a low shrub or a fuzzy, rootlet-covered climbing vine"
+    ],
+    "funFact": "Birds eat poison ivy's white fall berries without any trouble, though the plant's urushiol oil irritates human skin.",
+    "safetyWarning": "Safety Alert: \"Leaves of three, let it be!\" Do not touch—causes an itchy rash.",
+    "imageCredit": "Famartin",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3A2014-10-29_13_43_39_Poison_Ivy_foliage_during_autumn_leaf_coloration_in_Ewing%2C_New_Jersey.JPG"
+  }
+]

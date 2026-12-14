@@ -1,0 +1,338 @@
+[
+  {
+    "id": "american-robin",
+    "commonName": "American Robin",
+    "scientificName": "Turdus migratorius",
+    "image": "media/birds/american-robin.webp",
+    "audio": "media/birds/american-robin.mp3",
+    "audioDurationSec": 5,
+    "mnemonic": "\"Cheerily, cheer-up, cheer-up, cheerily\"",
+    "habitat": "Lawns, gardens, parks, and open woodlands",
+    "fieldMarks": [
+      "Warm brick-red or orange breast",
+      "Dark gray back and charcoal head",
+      "Broken white ring around each eye and yellow bill"
+    ],
+    "imageCredit": "Rhododendrites",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3AAmerican_robin_(71307).jpg",
+    "audioCredit": "Wikimedia Commons contributor",
+    "audioLicense": "CC BY-SA 3.0",
+    "audioSource": "https://commons.wikimedia.org/wiki/File%3ATurdus-migratorius-003.ogg"
+  },
+  {
+    "id": "northern-cardinal",
+    "commonName": "Northern Cardinal",
+    "scientificName": "Cardinalis cardinalis",
+    "image": "media/birds/northern-cardinal.webp",
+    "audio": "media/birds/northern-cardinal.mp3",
+    "audioDurationSec": 5,
+    "mnemonic": "\"Cheer, cheer, cheer! What-cheer, what-cheer!\"",
+    "habitat": "Backyards, hedgerows, and forest edges",
+    "fieldMarks": [
+      "Tall pointed crest on top of the head",
+      "Bright scarlet red male; warm tan-brown female with red accents",
+      "Thick cone-shaped orange-red bill and black face mask"
+    ],
+    "imageCredit": "Slakshmin",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3AA_Male_Northern_Cardinal.jpg",
+    "audioCredit": "Jonathon Jongsma",
+    "audioLicense": "CC BY-SA 3.0",
+    "audioSource": "https://commons.wikimedia.org/wiki/File%3ACardinalis_cardinalis_-_Northern_Cardinal_XC121458.ogg"
+  },
+  {
+    "id": "black-capped-chickadee",
+    "commonName": "Black-capped Chickadee",
+    "scientificName": "Poecile atricapillus",
+    "image": "media/birds/black-capped-chickadee.webp",
+    "audio": "media/birds/black-capped-chickadee.mp3",
+    "audioDurationSec": 5,
+    "mnemonic": "\"Chick-a-dee-dee-dee\" or whistled \"fee-bee\"",
+    "habitat": "Deciduous woods, backyards, and bird feeders",
+    "fieldMarks": [
+      "Solid black cap and black bib on throat",
+      "Bright white cheeks and buffy sides",
+      "Small, round body with a short, lively tail"
+    ],
+    "imageCredit": "James Abbott from New Westminster, B.C., Canada",
+    "imageLicense": "CC BY 2.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3APoecile_atricapillus_in_Canada_(24441707509).jpg",
+    "audioCredit": "Jonathon Jongsma",
+    "audioLicense": "CC BY-SA 3.0",
+    "audioSource": "https://commons.wikimedia.org/wiki/File%3APoecile_atricapillus_-_Black-capped_Chickadee_-_XC77884.ogg"
+  },
+  {
+    "id": "blue-jay",
+    "commonName": "Blue Jay",
+    "scientificName": "Cyanocitta cristata",
+    "image": "media/birds/blue-jay.webp",
+    "audio": "media/birds/blue-jay.mp3",
+    "audioDurationSec": 5,
+    "mnemonic": "\"Jeer! Jeer!\" (bold, brassy calls)",
+    "habitat": "Oak forests, suburban yards, and parks",
+    "fieldMarks": [
+      "Bright cobalt blue crest, back, and tail",
+      "Black U-shaped necklace across white chest",
+      "White wing bars and white corners on tail"
+    ],
+    "imageCredit": "Rhododendrites",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3ABlue_jay_fledgling_(53513).jpg",
+    "audioCredit": "Jonathon Jongsma",
+    "audioLicense": "CC BY-SA 3.0",
+    "audioSource": "https://commons.wikimedia.org/wiki/File%3ACyanocitta_cristata_-_Blue_Jay_-_XC109601.ogg"
+  },
+  {
+    "id": "mourning-dove",
+    "commonName": "Mourning Dove",
+    "scientificName": "Zenaida macroura",
+    "image": "media/birds/mourning-dove.webp",
+    "audio": "media/birds/mourning-dove.mp3",
+    "audioDurationSec": 5,
+    "mnemonic": "Soft, gentle \"Coo-OO, coo, coo, coo\"",
+    "habitat": "Open fields, telephone wires, and backyards",
+    "fieldMarks": [
+      "Smooth sandy-gray body with black spots on wings",
+      "Small head and long, pointed tail with white outer edges",
+      "Whistling wingbeats when taking off"
+    ],
+    "imageCredit": "Rhododendrites",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3AMourning_dove_perched_(61179).jpg",
+    "audioCredit": "Jonathon Jongsma",
+    "audioLicense": "CC BY-SA 3.0",
+    "audioSource": "https://commons.wikimedia.org/wiki/File%3AZenaida_macroura_-_Mourning_Dove_XC128006.ogg"
+  },
+  {
+    "id": "barred-owl",
+    "commonName": "Barred Owl",
+    "scientificName": "Strix varia",
+    "image": "media/birds/barred-owl.webp",
+    "audio": "media/birds/barred-owl.mp3",
+    "audioDurationSec": 5,
+    "mnemonic": "\"Who cooks for you? Who cooks for you-all!\"",
+    "habitat": "Mature forests, wooded swamps, and riverbanks",
+    "fieldMarks": [
+      "Round, earless head with dark brown eyes",
+      "Horizontal dark bars across upper chest",
+      "Vertical brown streaks on lower belly"
+    ],
+    "imageCredit": "Andy Reago & Chrissy McClarren",
+    "imageLicense": "CC BY 2.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3ABarred_Owl_(33795815188).jpg",
+    "audioCredit": "This file has been provided by the British Library from its digital collections. Links to the British Library's website may be broken as the",
+    "audioLicense": "CC BY 4.0",
+    "audioSource": "https://commons.wikimedia.org/wiki/File%3ABarred_Owl_(Strix_varia)_(W1CDR0000351_BD27).ogg"
+  },
+  {
+    "id": "red-winged-blackbird",
+    "commonName": "Red-winged Blackbird",
+    "scientificName": "Agelaius phoeniceus",
+    "image": "media/birds/red-winged-blackbird.webp",
+    "audio": "media/birds/red-winged-blackbird.mp3",
+    "audioDurationSec": 3.61,
+    "mnemonic": "\"Conk-la-ree!\" with a ringing trill",
+    "habitat": "Marshes, cattail ponds, and wet meadows",
+    "fieldMarks": [
+      "Glossy jet-black male body",
+      "Bright scarlet shoulder patches edged in yellow",
+      "Pointed black bill ideal for insects and seeds"
+    ],
+    "imageCredit": "Diliff",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3AAgelaius_phoeniceus_male%2C_Yosemite_National_Park_-_Diliff.jpg",
+    "audioCredit": "U.S. Fish and Wildlife Service",
+    "audioLicense": "Public domain",
+    "audioSource": "https://commons.wikimedia.org/wiki/File%3ARed-winged_Blackbird_(Agelaius_phoeniceus).ogg"
+  },
+  {
+    "id": "bald-eagle",
+    "commonName": "Bald Eagle",
+    "scientificName": "Haliaeetus leucocephalus",
+    "image": "media/birds/bald-eagle.webp",
+    "audio": "media/birds/bald-eagle.mp3",
+    "audioDurationSec": 2.38,
+    "mnemonic": "High-pitched chattering whistles (\"kleek-kik-ik-ik\")",
+    "habitat": "Large lakes, rivers, coasts, and tall nesting trees",
+    "fieldMarks": [
+      "Snow-white head and white tail on adults",
+      "Dark brown body with massive wingspan",
+      "Heavy, hooked bright yellow beak"
+    ],
+    "imageCredit": "Andy Morffew from Itchen Abbas, Hampshire, UK",
+    "imageLicense": "CC BY 2.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3ABald_eagle_about_to_fly_in_Alaska_(2016).jpg",
+    "audioCredit": "National Park Service",
+    "audioLicense": "Public domain",
+    "audioSource": "https://commons.wikimedia.org/wiki/File%3ABald_Eagle_Yellowstone_National_Park.ogg"
+  },
+  {
+    "id": "american-goldfinch",
+    "commonName": "American Goldfinch",
+    "scientificName": "Spinus tristis",
+    "image": "media/birds/american-goldfinch.webp",
+    "audio": "media/birds/american-goldfinch.mp3",
+    "audioDurationSec": 5,
+    "mnemonic": "Bouncy \"po-ta-to-chip\" in flight",
+    "habitat": "Weedy fields, thistles, gardens, and feeders",
+    "fieldMarks": [
+      "Bright lemon-yellow body in summer males",
+      "Neat black forehead cap and black wings with white bars",
+      "Short pink-orange conical seed-eating bill"
+    ],
+    "imageCredit": "Rodney Campbell",
+    "imageLicense": "CC BY 2.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3ACarduelis_tristis_-Michigan%2C_USA_-male-8.jpg",
+    "audioCredit": "Jonathon Jongsma",
+    "audioLicense": "CC BY-SA 3.0",
+    "audioSource": "https://commons.wikimedia.org/wiki/File%3ASpinus_tristis_-_American_Goldfinch_XC127600.ogg"
+  },
+  {
+    "id": "house-wren",
+    "commonName": "House Wren",
+    "scientificName": "Troglodytes aedon",
+    "image": "media/birds/house-wren.webp",
+    "audio": "media/birds/house-wren.mp3",
+    "audioDurationSec": 5,
+    "mnemonic": "Bubbling, tumbling cascade of rapid notes",
+    "habitat": "Shrubby yards, gardens, and nest boxes",
+    "fieldMarks": [
+      "Tiny plump brown bird with faint barring on wings",
+      "Short tail often cocked straight upward",
+      "Thin, slightly curved insect-catching bill"
+    ],
+    "imageCredit": "Rhododendrites",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3AHouse_wren_in_JBWR_(50039).jpg",
+    "audioCredit": "No machine-readable author provided. Mdf assumed (based on copyright claims).",
+    "audioLicense": "CC BY-SA 3.0",
+    "audioSource": "https://commons.wikimedia.org/wiki/File%3ATroglodytes-aedon-001.ogg"
+  },
+  {
+    "id": "great-horned-owl",
+    "commonName": "Great Horned Owl",
+    "scientificName": "Bubo virginianus",
+    "image": "media/birds/great-horned-owl.webp",
+    "audio": "media/birds/great-horned-owl.mp3",
+    "audioDurationSec": 5,
+    "mnemonic": "Deep, rhythmic \"Hoo-h'HOO-hoo-hoo\"",
+    "habitat": "Forests, deserts, parks, and farmland woodlots",
+    "fieldMarks": [
+      "Prominent ear tufts (\"horns\") above wide yellow eyes",
+      "White throat bib under mottled brown-gray feathers",
+      "Large, powerful silent-flight raptor"
+    ],
+    "imageCredit": "Greg Hume",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3ABubo_virginianus_06.jpg",
+    "audioCredit": "Jonathon Jongsma",
+    "audioLicense": "CC BY-SA 4.0",
+    "audioSource": "https://commons.wikimedia.org/wiki/File%3ABubo_virginianus_-_Great_Horned_Owl_XC428421.mp3"
+  },
+  {
+    "id": "eastern-bluebird",
+    "commonName": "Eastern Bluebird",
+    "scientificName": "Sialia sialis",
+    "image": "media/birds/eastern-bluebird.webp",
+    "audio": "media/birds/eastern-bluebird.mp3",
+    "audioDurationSec": 5,
+    "mnemonic": "Soft, musical warble (\"chur-wee\")",
+    "habitat": "Open meadows, orchards, and nest box trails",
+    "fieldMarks": [
+      "Vivid royal-blue back, wings, and head on males",
+      "Warm rusty-orange throat and chest",
+      "Clean white lower belly"
+    ],
+    "imageCredit": "Sandysphotos2009",
+    "imageLicense": "CC BY 2.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3ASialia_sialis_-Michigan%2C_USA_-pair-8c.jpg",
+    "audioCredit": "Jonathon Jongsma",
+    "audioLicense": "CC BY-SA 3.0",
+    "audioSource": "https://commons.wikimedia.org/wiki/File%3ASialia_sialis_-_Eastern_Bluebird_-_XC79976.ogg"
+  },
+  {
+    "id": "red-tailed-hawk",
+    "commonName": "Red-tailed Hawk",
+    "scientificName": "Buteo jamaicensis",
+    "image": "media/birds/red-tailed-hawk.webp",
+    "audio": "media/birds/red-tailed-hawk.mp3",
+    "audioDurationSec": 1.91,
+    "mnemonic": "Hoarse, descending scream (\"kree-eee-ar!\")",
+    "habitat": "Open fields, highway fenceposts, and wooded hills",
+    "fieldMarks": [
+      "Broad, rounded wings for effortless soaring",
+      "Rich cinnamon-red upper tail on adults",
+      "Streaked brown \"belly band\" across pale breast"
+    ],
+    "imageCredit": "Becky Matsubara from El Sobrante, California",
+    "imageLicense": "CC BY 2.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3ARed-tailed_Hawk_(45812546121).jpg",
+    "audioCredit": "Jonathon Jongsma",
+    "audioLicense": "CC BY-SA 3.0",
+    "audioSource": "https://commons.wikimedia.org/wiki/File%3AButeo_jamaicensis_-_Red-tailed_Hawk_-_XC71575.ogg"
+  },
+  {
+    "id": "barn-swallow",
+    "commonName": "Barn Swallow",
+    "scientificName": "Hirundo rustica",
+    "image": "media/birds/barn-swallow.webp",
+    "audio": "media/birds/barn-swallow.mp3",
+    "audioDurationSec": 5,
+    "mnemonic": "Cheerful twittering chatter with a dry rattle",
+    "habitat": "Open fields, barns, bridges, and ponds",
+    "fieldMarks": [
+      "Deeply forked tail with long outer streamers",
+      "Iridescent cobalt-blue back and crown",
+      "Cinnamon-peach belly and rusty throat"
+    ],
+    "imageCredit": "Andreas Trepte",
+    "imageLicense": "CC BY-SA 2.5",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3ARauchschwalbe_Hirundo_rustica.jpg",
+    "audioCredit": "Jonathon Jongsma",
+    "audioLicense": "CC BY-SA 3.0",
+    "audioSource": "https://commons.wikimedia.org/wiki/File%3AHirundo_rustica_-_Barn_Swallow_-_XC83449.ogg"
+  },
+  {
+    "id": "ruby-throated-hummingbird",
+    "commonName": "Ruby-throated Hummingbird",
+    "scientificName": "Archilochus colubris",
+    "image": "media/birds/ruby-throated-hummingbird.webp",
+    "audio": "media/birds/ruby-throated-hummingbird.mp3",
+    "audioDurationSec": 5,
+    "mnemonic": "Fast, squeaky \"tchip-tchip\" and wing hum",
+    "habitat": "Flower gardens, woodland edges, and nectar feeders",
+    "fieldMarks": [
+      "Iridescent emerald-green back",
+      "Brilliant ruby-red throat gorget on adult males",
+      "Long needle-like bill for sipping nectar"
+    ],
+    "imageCredit": "jeffreyw",
+    "imageLicense": "CC BY 2.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3AArchilochus_colubris_Illinois_(7783858404).jpg",
+    "audioCredit": "Jonathon Jongsma",
+    "audioLicense": "CC BY-SA 3.0",
+    "audioSource": "https://commons.wikimedia.org/wiki/File%3AArchilochus_colubris_-_Ruby-throated_Hummingbird_-_XC109598.ogg"
+  },
+  {
+    "id": "mallard",
+    "commonName": "Mallard",
+    "scientificName": "Anas platyrhynchos",
+    "image": "media/birds/mallard.webp",
+    "audio": "media/birds/mallard.mp3",
+    "audioDurationSec": 5,
+    "mnemonic": "Classic resonant \"quack-quack-quack\" (female)",
+    "habitat": "Ponds, lakes, marshes, and city park streams",
+    "fieldMarks": [
+      "Iridescent bottle-green head and white neck ring (male)",
+      "Warm brown-speckled body on females for camouflage",
+      "Violet-blue wing patch (speculum) bordered in white"
+    ],
+    "imageCredit": "This picture was realized by Richard Bartz by using a Canon EF 70-300mm f/4-5.6 IS USM Lens",
+    "imageLicense": "CC BY-SA 2.5",
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3AAnas_platyrhynchos_male_female_quadrat.jpg",
+    "audioCredit": "Jonathon Jongsma",
+    "audioLicense": "CC BY-SA 3.0",
+    "audioSource": "https://commons.wikimedia.org/wiki/File%3AAnas_platyrhynchos_-_Mallard_-_XC112828.ogg"
+  }
+]

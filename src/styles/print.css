@@ -20,8 +20,11 @@
 
   .no-print,
   .app-header,
+  .subtab-bar,
   .controls-sidebar,
-  .preview-toolbar {
+  .preview-toolbar,
+  .interactive-shell,
+  .modal-backdrop {
     display: none !important;
   }
 
@@ -38,6 +41,13 @@
     overflow: visible !important;
     transform: none !important;
     background: #ffffff !important;
+  }
+
+  .print-only-sheets {
+    display: block !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   /* Reset .sheet-page padding so @page 0.5in margin is not doubled */
@@ -60,7 +70,8 @@
   .hw-trace-text,
   .hw-midline,
   .ws-answer-overlay,
-  .tracker-table th {
+  .tracker-table th,
+  .hundred-print-table td.is-marked {
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
