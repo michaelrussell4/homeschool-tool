@@ -7,6 +7,10 @@ import {
 } from '../src/interactive/clockStudio.js';
 import { compareSpelling, parseSpellingList } from '../src/interactive/spellingStudio.js';
 import { simplifyFraction, sumFractions } from '../src/interactive/mathManipulatives.js';
+import { buildNatureQuizQuestion } from '../src/interactive/natureExplorer.js';
+import { createRng } from '../src/utils/prng.js';
+import plantsData from '../src/data/plants.json';
+import birdsData from '../src/data/birds.json';
 
 describe('phase 2 helpers', () => {
   it('mirrors flashcard rows per row for duplex printing, padding trailing slots', () => {
@@ -63,5 +67,43 @@ describe('phase 2 helpers', () => {
       text: '1/2',
       decimal: '0.5'
     });
+  });
+
+  it('picks same-category distractors for trees/plants and never repeats consecutively', () => {
+    const rng = createRng('nature-quiz-seed');
+    const plantById = new Map(plantsData.map((p) => [p.id, p]));
+
+    let prevPlantId = null;
+    for (let i = 0; i < 60; i += 1) {
+      const round = buildNatureQuizQuestion({
+        pool: plantsData,
+        previousTargetId: prevPlantId,
+        rng
+      });
+      expect(round.targetId).not.toBe(prevPlantId);
+      expect(new Set(round.choiceIds).size).toBe(4);
+      expect(round.choiceIds).toContain(round.targetId);
+
+      const targetCategory = plantById.get(round.targetId)?.category;
+      const sameCatCount = round.choiceIds.filter(
+        (id) => plantById.get(id)?.category === targetCategory
+      ).length;
+      expect(sameCatCount).toBeGreaterThanOrEqual(3);
+      expect(sameCatCount).toBe(4);
+      prevPlantId = round.targetId;
+    }
+
+    let prevBirdId = null;
+    for (let i = 0; i < 60; i += 1) {
+      const round = buildNatureQuizQuestion({
+        pool: birdsData,
+        previousTargetId: prevBirdId,
+        rng
+      });
+      expect(round.targetId).not.toBe(prevBirdId);
+      expect(new Set(round.choiceIds).size).toBe(4);
+      expect(round.choiceIds).toContain(round.targetId);
+      prevBirdId = round.targetId;
+    }
   });
 });

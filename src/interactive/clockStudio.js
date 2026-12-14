@@ -169,14 +169,31 @@ export function createDefaultState() {
   };
 }
 
+let clockQuizCounter = 0;
+
 function buildQuizRound(state) {
-  const rng = createRng(Date.now() + state.streak * 97);
+  clockQuizCounter += 1;
+  const rng = createRng(`${Date.now()}-${clockQuizCounter}-${state.streak}`);
   const step = state.stepMinutes || 15;
   const slots = Math.floor(60 / step);
-  const target = {
-    hours: randInt(rng, 1, 12),
-    minutes: randInt(rng, 0, Math.max(0, slots - 1)) * step
-  };
+  const prevDigital =
+    state.quizChoices.length > 0 && state.quizTarget
+      ? formatTimeDigital(state.quizTarget.hours, state.quizTarget.minutes)
+      : null;
+
+  let target = null;
+  for (let attempt = 0; attempt < 8; attempt += 1) {
+    const hours = randInt(rng, 1, 12);
+    const minutes = randInt(rng, 0, Math.max(0, slots - 1)) * step;
+    if (formatTimeDigital(hours, minutes) !== prevDigital) {
+      target = { hours, minutes };
+      break;
+    }
+  }
+  if (!target) {
+    const fallbackHour = ((state.quizTarget?.hours || 1) % 12) + 1;
+    target = { hours: fallbackHour, minutes: 0 };
+  }
   state.quizTarget = target;
   state.feedback = '';
 

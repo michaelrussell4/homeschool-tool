@@ -1,8 +1,10 @@
 import { escapeHtml, renderSheetHeader } from '../utils/dom.js';
 import { playAudioClip, stopAllAudio } from '../utils/speech.js';
-import { createRng, randInt } from '../utils/prng.js';
+import { createRng, randInt, shuffle } from '../utils/prng.js';
 import birdsData from '../data/birds.json';
 import plantsData from '../data/plants.json';
+
+let natureQuizRoundCounter = 0;
 
 export function createDefaultState() {
   return {
@@ -20,26 +22,60 @@ export function createDefaultState() {
   };
 }
 
+/**
+ * Build a quiz question with category-matched distractors and no consecutive repeat.
+ * @param {object} options
+ * @param {readonly { id: string, category?: string }[]} options.pool
+ * @param {string | null} [options.previousTargetId=null]
+ * @param {() => number} options.rng
+ */
+export function buildNatureQuizQuestion({ pool, previousTargetId = null, rng }) {
+  const eligible =
+    pool.length > 1 && previousTargetId
+      ? pool.filter((item) => item.id !== previousTargetId)
+      : pool;
+  const target = eligible[randInt(rng, 0, eligible.length - 1)];
+
+  let distractors = [];
+  if (target.category) {
+    const sameCategory = shuffle(
+      rng,
+      pool.filter((item) => item.id !== target.id && item.category === target.category)
+    );
+    distractors = sameCategory.slice(0, 3);
+    if (distractors.length < 3) {
+      const pickedIds = new Set([target.id, ...distractors.map((d) => d.id)]);
+      const rest = shuffle(
+        rng,
+        pool.filter((item) => !pickedIds.has(item.id))
+      );
+      distractors.push(...rest.slice(0, 3 - distractors.length));
+    }
+  } else {
+    distractors = shuffle(
+      rng,
+      pool.filter((item) => item.id !== target.id)
+    ).slice(0, 3);
+  }
+
+  const choices = shuffle(rng, [target, ...distractors]);
+  return {
+    targetId: target.id,
+    choiceIds: choices.map((c) => c.id)
+  };
+}
+
 function buildQuizRound(state) {
   const pool = state.domain === 'birds' ? birdsData : plantsData;
-  const rng = createRng(Date.now() + state.quizStreak * 53);
-  const targetIdx = randInt(rng, 0, pool.length - 1);
-  const target = pool[targetIdx];
-  const used = new Set([targetIdx]);
-  const choices = [target];
-  while (choices.length < 4 && used.size < pool.length) {
-    const idx = randInt(rng, 0, pool.length - 1);
-    if (!used.has(idx)) {
-      used.add(idx);
-      choices.push(pool[idx]);
-    }
-  }
-  for (let i = choices.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(rng() * (i + 1));
-    [choices[i], choices[j]] = [choices[j], choices[i]];
-  }
-  state.quizTargetId = target.id;
-  state.quizChoices = choices.map((c) => c.id);
+  natureQuizRoundCounter += 1;
+  const rng = createRng(`${Date.now()}-${natureQuizRoundCounter}-${state.quizStreak}`);
+  const { targetId, choiceIds } = buildNatureQuizQuestion({
+    pool,
+    previousTargetId: state.quizTargetId,
+    rng
+  });
+  state.quizTargetId = targetId;
+  state.quizChoices = choiceIds;
   state.quizFeedback = '';
 }
 

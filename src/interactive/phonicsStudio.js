@@ -58,9 +58,16 @@ function speakAnchorWord(card, rate = 0.9) {
   }
 }
 
+let phonicsQuizCounter = 0;
+
 function buildLetterQuizRound(state) {
-  const rng = createRng(Date.now() + state.quizStreak * 31);
-  const targetIdx = randInt(rng, 0, phonicsData.length - 1);
+  phonicsQuizCounter += 1;
+  const rng = createRng(`${Date.now()}-${phonicsQuizCounter}-${state.quizStreak}`);
+  const prevIdx = state.quizChoices.length > 0 ? state.quizTargetIdx : -1;
+  const candidates = phonicsData
+    .map((_, idx) => idx)
+    .filter((idx) => phonicsData.length <= 1 || idx !== prevIdx);
+  const targetIdx = candidates[randInt(rng, 0, candidates.length - 1)];
   const used = new Set([targetIdx]);
   const choices = [targetIdx];
   while (choices.length < 4) {
