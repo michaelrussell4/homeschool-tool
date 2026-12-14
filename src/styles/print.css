@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Strict @media print CSS — US Letter with 0.5in margins, zero UI chrome
+   ========================================================================== */
+
+@page {
+  size: letter;
+  margin: 0.5in;
+}
+
+@media print {
+  html,
+  body {
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print,
+  .app-header,
+  .controls-sidebar,
+  .preview-toolbar {
+    display: none !important;
+  }
+
+  .app-workspace,
+  .preview-pane,
+  .preview-stage,
+  .sheet-stack {
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    background: #ffffff !important;
+  }
+
+  /* Reset .sheet-page padding so @page 0.5in margin is not doubled */
+  .sheet-page {
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+
+  .sheet-page + .sheet-page {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .hw-trace-text,
+  .hw-midline,
+  .ws-answer-overlay,
+  .tracker-table th {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
