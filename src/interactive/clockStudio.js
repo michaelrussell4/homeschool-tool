@@ -416,6 +416,7 @@ export function renderInteractive(container, state, context) {
         };
 
         svg.addEventListener('pointerdown', (ev) => {
+          ev.preventDefault();
           dragging = true;
           svg.setPointerCapture?.(ev.pointerId);
           updateFromPointer(ev);

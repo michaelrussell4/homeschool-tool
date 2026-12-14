@@ -1,4 +1,5 @@
 import { escapeHtml, renderSheetHeader } from '../utils/dom.js';
+import { createRng, randInt } from '../utils/prng.js';
 
 const FRACTION_ROWS = [1, 2, 3, 4, 5, 6, 8, 10, 12];
 
@@ -62,11 +63,20 @@ export function sumFractions(denominators) {
   };
 }
 
+function buildExampleFrames(a, b) {
+  const arr = Array(20).fill(0);
+  for (let i = 0; i < a && i < 20; i += 1) arr[i] = 1;
+  for (let i = 0; i < b && a + i < 20; i += 1) arr[a + i] = 2;
+  return arr;
+}
+
 export function createDefaultState() {
   return {
     tool: 'ten-frames',
-    frameCount: 2,
-    frames: Array(20).fill(0), // 0 empty, 1 teal, 2 amber
+    frameCount: 1,
+    activeBrush: 1, // 1 = Teal, 2 = Amber, 0 = Eraser
+    frames: buildExampleFrames(6, 4),
+    challengeTarget: null,
     selectedStrips: ['2:0', '4:0', '4:1'],
     chartHighlights: Array.from({ length: 100 }, (_, i) => ((i + 1) % 5 === 0 ? 1 : 0)),
     chartSkipLabel: 'Multiples of 5'
@@ -85,6 +95,8 @@ function isPrime(n) {
  * Render Interactive Math Manipulatives.
  */
 export function renderInteractive(container, state, context) {
+  if (state.activeBrush === undefined) state.activeBrush = 1;
+
   const renderBody = () => {
     let toolHtml = '';
 
@@ -95,6 +107,22 @@ export function renderInteractive(container, state, context) {
       const amberCount = activeCells.filter((v) => v === 2).length;
       const sum = tealCount + amberCount;
       const remaining = totalCells - sum;
+
+      const challengeBanner = state.challengeTarget
+        ? (() => {
+            const { a, b } = state.challengeTarget;
+            const solved = tealCount === a && amberCount === b;
+            return `
+              <div class="quiz-feedback ${solved ? 'is-good' : 'is-try'}" style="margin-bottom: 12px; margin-top: 0;">
+                ${
+                  solved
+                    ? `Great job! ${a} Teal + ${b} Amber = ${a + b}! (${remaining} empty to make ${totalCells})`
+                    : `Challenge: Place <strong>${a} Teal</strong> counters and <strong>${b} Amber</strong> counters to build <strong>${a} + ${b}</strong>.`
+                }
+              </div>
+            `;
+          })()
+        : '';
 
       const framesHtml = Array.from({ length: state.frameCount }, (_, fIdx) => {
         const slice = activeCells.slice(fIdx * 10, fIdx * 10 + 10);
@@ -107,7 +135,7 @@ export function renderInteractive(container, state, context) {
                   type="button"
                   class="ten-cell ${val === 1 ? 'is-teal' : val === 2 ? 'is-amber' : ''}"
                   data-frame-cell="${fIdx * 10 + cIdx}"
-                  aria-label="Cell ${fIdx * 10 + cIdx + 1}"
+                  aria-label="Box ${fIdx * 10 + cIdx + 1}"
                 >
                   <span class="ten-counter"></span>
                 </button>
@@ -120,24 +148,46 @@ export function renderInteractive(container, state, context) {
 
       toolHtml = `
         <div class="studio-card studio-card--center">
-          <div class="btn-row" style="margin-bottom: 14px;">
+          <div class="manip-explainer">
+            <strong>How Ten-Frames Work:</strong> Each frame holds 10 boxes. Use two counter colors to picture addition facts (for example, <em>6 Teal + 4 Amber = 10</em>) and count the empty boxes left to make 10 or 20!
+          </div>
+
+          <div class="btn-row" style="margin-bottom: 12px; justify-content: center;">
             <div class="segmented" role="group" aria-label="Frame Count">
               <button type="button" class="segmented-btn ${state.frameCount === 1 ? 'is-active' : ''}" data-fcount="1">1 Ten-Frame (10)</button>
               <button type="button" class="segmented-btn ${state.frameCount === 2 ? 'is-active' : ''}" data-fcount="2">2 Ten-Frames (20)</button>
             </div>
+            <button type="button" class="pill-btn" data-example="6,4,1">Example: 6 + 4 = 10</button>
+            <button type="button" class="pill-btn" data-example="7,5,2">Example: 7 + 5 = 12</button>
+            <button type="button" class="pill-btn" data-action="ten-challenge">Random Challenge</button>
             <button type="button" class="btn btn-secondary" data-action="clear-frames">Clear All</button>
           </div>
+
+          <div class="brush-bar" role="group" aria-label="Counter Brush">
+            <span class="brush-label">Click boxes to place:</span>
+            <button type="button" class="brush-btn brush-btn--teal ${state.activeBrush === 1 ? 'is-active' : ''}" data-brush="1">
+              <span class="brush-dot brush-dot--teal"></span> Teal (1st #)
+            </button>
+            <button type="button" class="brush-btn brush-btn--amber ${state.activeBrush === 2 ? 'is-active' : ''}" data-brush="2">
+              <span class="brush-dot brush-dot--amber"></span> Amber (2nd #)
+            </button>
+            <button type="button" class="brush-btn ${state.activeBrush === 0 ? 'is-active' : ''}" data-brush="0">
+              ○ Eraser
+            </button>
+          </div>
+
+          ${challengeBanner}
 
           <div class="ten-frames-wrap">${framesHtml}</div>
 
           <div class="manip-readout">
             <span class="manip-pill manip-pill--teal">Teal: <strong>${tealCount}</strong></span>
+            <span class="manip-plus">+</span>
             <span class="manip-pill manip-pill--amber">Amber: <strong>${amberCount}</strong></span>
             <span class="manip-equation">
-              ${tealCount} + ${amberCount} = <strong>${sum}</strong> &nbsp;·&nbsp; ${remaining} left to make ${totalCells}
+              = <strong>${sum}</strong> &nbsp;·&nbsp; <strong>${remaining}</strong> empty ${remaining === 1 ? 'box' : 'boxes'} left to make ${totalCells}
             </span>
           </div>
-          <p class="studio-caption">Tap any cell to cycle: Empty → Teal → Amber → Empty.</p>
         </div>
       `;
     } else if (state.tool === 'fractions') {
@@ -245,6 +295,40 @@ export function renderInteractive(container, state, context) {
     const fcountBtn = target.closest('[data-fcount]');
     if (fcountBtn instanceof HTMLElement) {
       state.frameCount = Number(fcountBtn.dataset.fcount) === 1 ? 1 : 2;
+      state.challengeTarget = null;
+      renderBody();
+      context.onStateChange();
+      return;
+    }
+
+    const brushBtn = target.closest('[data-brush]');
+    if (brushBtn instanceof HTMLElement) {
+      state.activeBrush = Number(brushBtn.dataset.brush);
+      renderBody();
+      context.onStateChange();
+      return;
+    }
+
+    const exampleBtn = target.closest('[data-example]');
+    if (exampleBtn instanceof HTMLElement) {
+      const [a, b, framesNeeded] = exampleBtn.dataset.example.split(',').map(Number);
+      state.frameCount = framesNeeded === 2 ? 2 : 1;
+      state.frames = buildExampleFrames(a, b);
+      state.challengeTarget = null;
+      renderBody();
+      context.onStateChange();
+      return;
+    }
+
+    if (target.closest('[data-action="ten-challenge"]')) {
+      const rng = createRng(Date.now());
+      const maxTotal = state.frameCount === 1 ? 10 : 20;
+      const minA = state.frameCount === 1 ? 1 : 5;
+      const a = randInt(rng, minA, maxTotal - 2);
+      const b = randInt(rng, 1, maxTotal - a);
+      state.challengeTarget = { a, b };
+      state.frames = Array(20).fill(0);
+      state.activeBrush = 1;
       renderBody();
       context.onStateChange();
       return;
@@ -253,7 +337,11 @@ export function renderInteractive(container, state, context) {
     const cellBtn = target.closest('[data-frame-cell]');
     if (cellBtn instanceof HTMLElement) {
       const idx = Number(cellBtn.dataset.frameCell);
-      state.frames[idx] = (state.frames[idx] + 1) % 3;
+      if (state.activeBrush === 0 || state.frames[idx] === state.activeBrush) {
+        state.frames[idx] = 0;
+      } else {
+        state.frames[idx] = state.activeBrush;
+      }
       renderBody();
       context.onStateChange();
       return;
@@ -261,6 +349,7 @@ export function renderInteractive(container, state, context) {
 
     if (target.closest('[data-action="clear-frames"]')) {
       state.frames = Array(20).fill(0);
+      state.challengeTarget = null;
       renderBody();
       context.onStateChange();
       return;

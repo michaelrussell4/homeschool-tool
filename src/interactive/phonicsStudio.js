@@ -17,40 +17,12 @@ const CVC_FAMILIES = [
   { id: 'ug', label: '-ug', words: ['bug', 'dug', 'hug', 'jug', 'mug', 'rug'] }
 ];
 
-const LETTER_SOUND_SPEECH = {
-  a: 'ah',
-  b: 'buh',
-  c: 'kuh',
-  d: 'duh',
-  e: 'eh',
-  f: 'fff',
-  g: 'guh',
-  h: 'huh',
-  i: 'ih',
-  j: 'juh',
-  k: 'kuh',
-  l: 'lll',
-  m: 'mmm',
-  n: 'nnn',
-  o: 'aw',
-  p: 'puh',
-  q: 'kwuh',
-  r: 'rrr',
-  s: 'sss',
-  t: 'tuh',
-  u: 'uh',
-  v: 'vvv',
-  w: 'wuh',
-  x: 'ks',
-  y: 'yuh',
-  z: 'zzz'
-};
-
 export function createDefaultState() {
   return {
     subMode: 'alphabet', // 'alphabet' | 'cvc' | 'flashcards'
     letterIndex: 0,
     quizActive: false,
+    quizShowPictures: false,
     quizTargetIdx: 0,
     quizChoices: [],
     quizStreak: 0,
@@ -68,9 +40,12 @@ export function createDefaultState() {
   };
 }
 
-function speakLetterPhoneme(card, rate = 0.85) {
-  const cue = LETTER_SOUND_SPEECH[card.letter] || card.letter;
-  speakText(`${cue}. ${card.word}`, { rate });
+function speakLetterPhrase(card, rate = 0.9) {
+  const phrase =
+    card.matchPosition === 'end'
+      ? `${card.upper}, as in ${card.word}`
+      : `${card.upper} is for ${card.word}`;
+  speakText(phrase, { rate });
 }
 
 function speakAnchorWord(card, rate = 0.9) {
@@ -158,6 +133,10 @@ export function renderInteractive(container, state, context) {
 
     if (state.subMode === 'alphabet') {
       const card = phonicsData[state.letterIndex] || phonicsData[0];
+      const phraseLabel =
+        card.matchPosition === 'end'
+          ? `Hear "${card.upper} as in ${card.word}"`
+          : `Hear "${card.upper} is for ${card.word}"`;
 
       bodyHtml = `
         <div class="alphabet-strip" role="navigation" aria-label="A to Z Letters">
@@ -176,7 +155,7 @@ export function renderInteractive(container, state, context) {
 
         <div class="btn-row" style="margin-bottom: 14px;">
           <button type="button" class="btn ${!state.quizActive ? 'btn-primary' : 'btn-secondary'}" data-alpha-view="explore">Explore A–Z</button>
-          <button type="button" class="btn ${state.quizActive ? 'btn-primary' : 'btn-secondary'}" data-alpha-view="quiz">Sound Match Quiz</button>
+          <button type="button" class="btn ${state.quizActive ? 'btn-primary' : 'btn-secondary'}" data-alpha-view="quiz">Word &amp; Letter Quiz</button>
         </div>
 
         ${
@@ -193,10 +172,10 @@ export function renderInteractive(container, state, context) {
                   </div>
                   <div class="phonics-big-letter">${escapeHtml(card.upper)} ${escapeHtml(card.letter)}</div>
                   <div class="phonics-word">${highlightMatchLetter(card.word, card.letter, card.matchPosition)}</div>
-                  <div class="phonics-cue">${escapeHtml(card.phoneme)}</div>
+                  <div class="phonics-cue">Sound: ${escapeHtml(card.phoneme)}</div>
                   <div class="btn-row" style="margin-top: 14px;">
-                    <button type="button" class="btn btn-primary" data-action="hear-sound">Hear Letter Sound</button>
-                    <button type="button" class="btn btn-secondary" data-action="hear-word">Hear "${escapeHtml(card.word)}"</button>
+                    <button type="button" class="btn btn-primary" data-action="hear-word">Hear "${escapeHtml(card.word)}" ▶</button>
+                    <button type="button" class="btn btn-secondary" data-action="hear-phrase">${escapeHtml(phraseLabel)}</button>
                   </div>
                   <div class="btn-row" style="margin-top: 12px;">
                     <button type="button" class="btn btn-secondary" data-letter-nav="-1">← Previous</button>
@@ -208,10 +187,14 @@ export function renderInteractive(container, state, context) {
             : `
               <div class="studio-card studio-card--center">
                 <div class="quiz-stats"><span>Streak: <strong>${state.quizStreak}</strong></span></div>
-                <p class="quiz-prompt">Tap <strong>Play Sound</strong>, then pick the matching letter card!</p>
-                <div class="btn-row" style="margin-bottom: 16px;">
-                  <button type="button" class="btn btn-primary" data-action="quiz-play">Play Sound ▶</button>
+                <p class="quiz-prompt">Tap <strong>Play Word</strong>, listen to the word, and pick its matching letter!</p>
+                <div class="btn-row" style="margin-bottom: 14px;">
+                  <button type="button" class="btn btn-primary" data-action="quiz-play">Play Word ▶</button>
                   <button type="button" class="btn btn-secondary" data-action="quiz-new">New Question</button>
+                  <label class="control-check">
+                    <input type="checkbox" data-field="quizShowPictures" ${state.quizShowPictures ? 'checked' : ''} />
+                    <span>Show picture hints</span>
+                  </label>
                 </div>
                 <div class="phonics-quiz-grid">
                   ${state.quizChoices
@@ -220,8 +203,12 @@ export function renderInteractive(container, state, context) {
                       return `
                         <button type="button" class="phonics-quiz-card" data-quiz-pick="${idx}">
                           <span class="phonics-quiz-letter">${escapeHtml(c.upper)}${escapeHtml(c.letter)}</span>
-                          <img src="./${escapeHtml(c.image)}" alt="${escapeHtml(c.word)}" />
-                          <span class="phonics-quiz-word">${escapeHtml(c.word)}</span>
+                          ${
+                            state.quizShowPictures
+                              ? `<img src="./${escapeHtml(c.image)}" alt="${escapeHtml(c.word)}" />
+                                 <span class="phonics-quiz-word">${escapeHtml(c.word)}</span>`
+                              : ''
+                          }
                         </button>
                       `;
                     })
@@ -282,7 +269,7 @@ export function renderInteractive(container, state, context) {
             <button type="button" class="btn btn-primary" data-action="cvc-blend">Blend Word → "${escapeHtml(word)}"</button>
             <button type="button" class="btn btn-secondary" data-action="cvc-next">Next Word</button>
           </div>
-          <p class="studio-caption">Tap each tile to sound it out, then tap Blend Word to slide across and read it together.</p>
+          <p class="studio-caption">Tap a tile to hear its letter, then tap Blend Word to read the whole word aloud.</p>
         </div>
       `;
     } else {
@@ -435,6 +422,9 @@ export function renderInteractive(container, state, context) {
       state.printPerPage = Number(target.value) === 9 ? 9 : 6;
     } else if (field === 'printDuplex') {
       state.printDuplex = target.checked;
+    } else if (field === 'quizShowPictures') {
+      state.quizShowPictures = target.checked;
+      renderBody();
     }
     context.onStateChange();
   };
@@ -456,7 +446,6 @@ export function renderInteractive(container, state, context) {
       state.letterIndex = Number(alphaIdxBtn.dataset.letterIdx) || 0;
       state.quizActive = false;
       renderBody();
-      speakLetterPhoneme(phonicsData[state.letterIndex]);
       context.onStateChange();
       return;
     }
@@ -466,15 +455,14 @@ export function renderInteractive(container, state, context) {
       state.quizActive = alphaViewBtn.dataset.alphaView === 'quiz';
       if (state.quizActive) {
         buildLetterQuizRound(state);
-        speakLetterPhoneme(phonicsData[state.quizTargetIdx]);
       }
       renderBody();
       context.onStateChange();
       return;
     }
 
-    if (target.closest('[data-action="hear-sound"]')) {
-      speakLetterPhoneme(phonicsData[state.letterIndex]);
+    if (target.closest('[data-action="hear-phrase"]')) {
+      speakLetterPhrase(phonicsData[state.letterIndex]);
       return;
     }
 
@@ -493,14 +481,13 @@ export function renderInteractive(container, state, context) {
     }
 
     if (target.closest('[data-action="quiz-play"]')) {
-      speakLetterPhoneme(phonicsData[state.quizTargetIdx]);
+      speakAnchorWord(phonicsData[state.quizTargetIdx]);
       return;
     }
 
     if (target.closest('[data-action="quiz-new"]')) {
       buildLetterQuizRound(state);
       renderBody();
-      speakLetterPhoneme(phonicsData[state.quizTargetIdx]);
       context.onStateChange();
       return;
     }
@@ -511,17 +498,16 @@ export function renderInteractive(container, state, context) {
       const goal = phonicsData[state.quizTargetIdx];
       if (idx === state.quizTargetIdx) {
         state.quizStreak += 1;
-        state.quizFeedback = `Great job! ${goal.upper}${goal.letter} makes ${goal.phoneme}.`;
+        state.quizFeedback = `Great job! "${goal.word}" matches ${goal.upper}${goal.letter} (${goal.phoneme}).`;
         renderBody();
         setTimeout(() => {
           buildLetterQuizRound(state);
           renderBody();
-          speakLetterPhoneme(phonicsData[state.quizTargetIdx]);
-        }, 1000);
+        }, 1100);
       } else {
         state.quizStreak = 0;
         const picked = phonicsData[idx];
-        state.quizFeedback = `That's ${picked.upper} (${picked.word}). Listen again!`;
+        state.quizFeedback = `That's ${picked.upper} (${picked.word}). Tap Play Word and try again!`;
         renderBody();
       }
       context.onStateChange();
@@ -554,7 +540,7 @@ export function renderInteractive(container, state, context) {
       const word = fam.words[state.cvcWordIdx] || fam.words[0];
       const idx = Number(cvcTileBtn.dataset.cvcTile);
       const ch = word[idx];
-      if (ch) speakText(LETTER_SOUND_SPEECH[ch] || ch, { rate: 0.85 });
+      if (ch) speakText(ch, { rate: 0.9 });
       return;
     }
 

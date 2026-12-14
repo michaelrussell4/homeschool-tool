@@ -737,6 +737,7 @@
 
 .fc-print-img {
   width: 82%;
+  aspect-ratio: 4 / 3;
   max-height: 1.55in;
   object-fit: cover;
   border-radius: 4pt;

@@ -98,7 +98,8 @@
     "image": "media/phonics/h.webp",
     "imageCredit": "TexasRebel",
     "imageLicense": "Public domain",
-    "imageSource": "https://commons.wikimedia.org/wiki/File%3ABaseball_cap.jpg"
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3ABaseball_cap.jpg",
+    "wordAudio": "media/phonics/h-word.mp3"
   },
   {
     "letter": "i",
@@ -122,7 +123,8 @@
     "image": "media/phonics/j.webp",
     "imageCredit": "Luc Viatour",
     "imageLicense": "CC BY-SA 3.0",
-    "imageSource": "https://commons.wikimedia.org/wiki/File%3AAurelia_aurita_(Cnidaria)_Luc_Viatour.jpg"
+    "imageSource": "https://commons.wikimedia.org/wiki/File%3AAurelia_aurita_(Cnidaria)_Luc_Viatour.jpg",
+    "wordAudio": "media/phonics/j-word.mp3"
   },
   {
     "letter": "k",

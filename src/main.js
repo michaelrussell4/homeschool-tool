@@ -344,10 +344,14 @@ function syncWorkspaceVisibility() {
   const showInteractive =
     uiState.workspaceMode === 'interactive' && !uiState.previewingInteractivePrint;
 
-  workspace?.classList.toggle('app-workspace--interactive', showInteractive);
+  workspace?.classList.toggle('app-workspace--interactive', uiState.workspaceMode !== 'print');
   sidebar?.classList.toggle('hidden', uiState.workspaceMode !== 'print');
   previewPane?.classList.toggle('hidden', showInteractive);
   interactiveShell?.classList.toggle('hidden', !showInteractive);
+
+  if (!showInteractive) {
+    requestAnimationFrame(() => applyPreviewScale());
+  }
 }
 
 function applyPreviewScale() {
